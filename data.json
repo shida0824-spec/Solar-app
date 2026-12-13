@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13T12:23:40+08:00",
+ "updated_at": "2026-12-13T12:27:09+08:00",
  "jianshi": {
   "name": "尖石「月伴灣」",
   "capacity_kwp": 3.7,
@@ -648,6 +648,18 @@
     "today_consumption_kwh": 4.9,
     "battery_voltage_v": 53.8,
     "battery_soc_pct": 61,
+    "grid_import_kwh": 1.9,
+    "device_status": "online",
+    "alarms": "none"
+   },
+   {
+    "timestamp_taipei": "2026-12-13T12:25:26+08:00",
+    "pv_power_kw": 2.16,
+    "today_generation_kwh": 8.7,
+    "load_power_kw": 0.41,
+    "today_consumption_kwh": 5.3,
+    "battery_voltage_v": 54.1,
+    "battery_soc_pct": 63,
     "grid_import_kwh": 1.9,
     "device_status": "online",
     "alarms": "none"
