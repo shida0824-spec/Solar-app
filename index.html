@@ -26,7 +26,7 @@ button{background:var(--accent);border:0;border-radius:10px;padding:10px 18px;fo
 <body>
 <h1>太陽能監控</h1>
 <div class="sub" id="updated">載入中…</div>
-<div id="app"></div>
+<div style="display:flex;gap:8px;margin-bottom:14px"><button id="tab-main" onclick="showTab('main')">總覽</button><button id="tab-daily" onclick="showTab('daily')" style="background:var(--card);color:var(--text);border:1px solid var(--border)">每日總發電量</button></div><div id="app"></div><div id="daily" style="display:none"></div>
 <button onclick="load()">重新整理</button>
 <script>
 function fmt(v,d){return v==null?"—":Number(v).toFixed(d==null?2:d)}
@@ -89,11 +89,39 @@ async function weather(el,lat,lon,label){
     el.innerHTML=label+"天氣："+(WX[c.weather_code]||"")+" "+c.temperature_2m+"°C（今日 "+dy.temperature_2m_min[0]+"–"+dy.temperature_2m_max[0]+"°C）・濕度 "+c.relative_humidity_2m+"%・雲量 "+c.cloud_cover+"%・降雨機率 "+dy.precipitation_probability_max[0]+"%・風速 "+c.wind_speed_10m+" km/h・日出 "+dy.sunrise[0].slice(11,16)+" 日落 "+dy.sunset[0].slice(11,16);
   }catch(e){el.textContent=label+"天氣載入失敗";}
 }
+
+let DATA=null;
+function showTab(t){
+  document.getElementById("app").style.display=t==="main"?"":"none";
+  document.getElementById("daily").style.display=t==="daily"?"":"none";
+  document.getElementById("tab-main").style.background=t==="main"?"var(--accent)":"var(--card)";
+  document.getElementById("tab-daily").style.background=t==="daily"?"var(--accent)":"var(--card)";
+  if(t==="daily"&&DATA)renderDaily(DATA);
+}
+function dailyTotals(readings){const m={};readings.forEach(r=>{if(r.today_generation_kwh!=null)m[r.timestamp_taipei.slice(0,10)]=r.today_generation_kwh});return m;}
+function renderDaily(d){
+  const j=dailyTotals(d.jianshi.readings),x=dailyTotals(d.xinpu.readings);
+  const days=[...new Set([...Object.keys(j),...Object.keys(x)])].sort().slice(-14);
+  const rows=days.map(day=>({day,j:j[day],x:x[day],t:(j[day]||0)+(x[day]||0)}));
+  const mx=Math.max(1,...rows.map(r=>r.t))*1.15,W=640,H=220,L=36,R=10,T=16,B=24,pw=W-L-R,ph=H-T-B,bw=pw/Math.max(rows.length,1)*0.55;
+  let svg='<svg viewBox="0 0 '+W+' '+H+'">';
+  rows.forEach((r,i)=>{const cx=L+i*pw/rows.length+pw/rows.length/2;
+    const hj=(r.j||0)/mx*ph,hx=(r.x||0)/mx*ph;
+    svg+='<rect x="'+(cx-bw/2)+'" y="'+(T+ph-hj)+'" width="'+bw+'" height="'+hj+'" fill="#e8a13a"/>';
+    svg+='<rect x="'+(cx-bw/2)+'" y="'+(T+ph-hj-hx)+'" width="'+bw+'" height="'+hx+'" rx="3" fill="#4a90d9"/>';
+    svg+='<text x="'+cx+'" y="'+(T+ph-hj-hx-3)+'" font-size="10" fill="var(--muted)" text-anchor="middle">'+r.t.toFixed(1)+'</text>';
+    svg+='<text x="'+cx+'" y="'+(H-6)+'" font-size="10" fill="var(--muted)" text-anchor="middle">'+r.day.slice(5)+'</text>';});
+  svg+='</svg>';
+  let table='<table style="width:100%;border-collapse:collapse;font-size:14px"><tr style="color:var(--muted);font-size:12px"><td style="padding:6px 4px">日期</td><td>尖石</td><td>新埔</td><td>合計 kWh</td></tr>';
+  [...rows].reverse().forEach(r=>{table+='<tr style="border-top:1px solid var(--border)"><td style="padding:6px 4px">'+r.day+'</td><td>'+(r.j==null?"—":r.j.toFixed(2))+'</td><td>'+(r.x==null?"—":r.x.toFixed(2))+'</td><td><b>'+r.t.toFixed(2)+'</b></td></tr>';});
+  table+='</table>';
+  document.getElementById("daily").innerHTML='<div class="card"><h2>每日總太陽能發電量</h2><div class="cap">尖石＋新埔合計・<span style="color:#e8a13a">■</span> 尖石 <span style="color:#4a90d9">■</span> 新埔</div>'+svg+table+'</div>';
+}
 async function load(){
   try{
-    const d=await (await fetch("data.json?t="+Date.now())).json();
+    const d=await (await fetch("data.json?t="+Date.now())).json();DATA=d;
     document.getElementById("updated").textContent="資料更新時間："+d.updated_at.replace("T"," ").slice(0,16)+"（台北時間）";
-    document.getElementById("app").innerHTML=card(d.jianshi,"wx-jianshi")+card(d.xinpu,"wx-xinpu");weather(document.getElementById("wx-jianshi"),24.713,121.196,"尖石");weather(document.getElementById("wx-xinpu"),24.829,121.071,"新埔");
+    document.getElementById("app").innerHTML=card(d.jianshi,"wx-jianshi")+card(d.xinpu,"wx-xinpu");weather(document.getElementById("wx-jianshi"),24.713,121.196,"尖石");weather(document.getElementById("wx-xinpu"),24.829,121.071,"新埔");if(document.getElementById("daily").style.display!=="none")renderDaily(d);
   }catch(e){document.getElementById("updated").textContent="資料載入失敗，請確認 data.json 存在。";}
 }
 load();setInterval(load,5*60*1000);
