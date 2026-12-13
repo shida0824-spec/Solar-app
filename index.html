@@ -80,11 +80,20 @@ function card(sys){
   +(r.grid_import_kwh!=null?'<div class="stat"><div class="l">今日市電購電</div><div class="v">'+fmt(r.grid_import_kwh,1)+'<span class="u"> kWh</span></div></div>':"")
   +'</div>'+chart(sys.readings)+'</div>';
 }
+
+const WX={0:"晴",1:"大致晴朗",2:"多雲",3:"陰",45:"霧",48:"霧凇",51:"毛毛雨",53:"毛毛雨",55:"毛毛雨",61:"小雨",63:"中雨",65:"大雨",66:"凍雨",67:"凍雨",71:"小雪",73:"中雪",75:"大雪",80:"陣雨",81:"陣雨",82:"強陣雨",95:"雷雨",96:"雷雨冰雹",99:"雷雨冰雹"};
+async function weather(el,lat,lon,label){
+  try{
+    const u="https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon+"&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,cloud_cover&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=Asia%2FTaipei&forecast_days=1";
+    const d=await (await fetch(u)).json(),c=d.current,dy=d.daily;
+    el.innerHTML=label+"天氣："+(WX[c.weather_code]||"")+" "+c.temperature_2m+"°C（今日 "+dy.temperature_2m_min[0]+"–"+dy.temperature_2m_max[0]+"°C）・濕度 "+c.relative_humidity_2m+"%・雲量 "+c.cloud_cover+"%・降雨機率 "+dy.precipitation_probability_max[0]+"%・風速 "+c.wind_speed_10m+" km/h・日出 "+dy.sunrise[0].slice(11,16)+" 日落 "+dy.sunset[0].slice(11,16);
+  }catch(e){el.textContent=label+"天氣載入失敗";}
+}
 async function load(){
   try{
     const d=await (await fetch("data.json?t="+Date.now())).json();
     document.getElementById("updated").textContent="資料更新時間："+d.updated_at.replace("T"," ").slice(0,16)+"（台北時間）";
-    document.getElementById("app").innerHTML=card(d.jianshi)+card(d.xinpu);
+    document.getElementById("app").innerHTML=card(d.jianshi)+'<div class="card"><div class="legend" id="wx-jianshi" style="margin:0">尖石天氣載入中…</div></div>'+card(d.xinpu)+'<div class="card"><div class="legend" id="wx-xinpu" style="margin:0">新埔天氣載入中…</div></div>';weather(document.getElementById("wx-jianshi"),24.713,121.196,"尖石");weather(document.getElementById("wx-xinpu"),24.829,121.071,"新埔");
   }catch(e){document.getElementById("updated").textContent="資料載入失敗，請確認 data.json 存在。";}
 }
 load();setInterval(load,5*60*1000);
