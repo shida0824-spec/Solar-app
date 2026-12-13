@@ -65,7 +65,7 @@ function chart(readings){
   }
   return out;
 }
-function card(sys){
+function card(sys,wxId){
   const r=sys.readings[sys.readings.length-1]||{};
   const soc=r.battery_soc_pct;
   return '<div class="card"><h2>'+sys.name+'</h2><div class="cap">裝機 '+sys.capacity_kwp+' kWp・最新讀數 '+(r.timestamp_taipei||"").replace("T"," ").slice(0,16)+'</div>'
@@ -78,7 +78,7 @@ function card(sys){
   +'<div class="stat"><div class="l">電池 SOC</div><div class="v">'+(soc==null?"—":soc)+'<span class="u"> %</span></div>'+(soc!=null?'<div class="bar"><i style="width:'+soc+'%"></i></div>':"")+'</div>'
   +(r.month_generation_kwh!=null?'<div class="stat"><div class="l">本月發電</div><div class="v">'+fmt(r.month_generation_kwh,1)+'<span class="u"> kWh</span></div></div>':"")
   +(r.grid_import_kwh!=null?'<div class="stat"><div class="l">今日市電購電</div><div class="v">'+fmt(r.grid_import_kwh,1)+'<span class="u"> kWh</span></div></div>':"")
-  +'</div>'+chart(sys.readings)+'</div>';
+  +'</div>'+(wxId?'<div class="legend" id="'+wxId+'">天氣載入中…</div>':'')+chart(sys.readings)+'</div>';
 }
 
 const WX={0:"晴",1:"大致晴朗",2:"多雲",3:"陰",45:"霧",48:"霧凇",51:"毛毛雨",53:"毛毛雨",55:"毛毛雨",61:"小雨",63:"中雨",65:"大雨",66:"凍雨",67:"凍雨",71:"小雪",73:"中雪",75:"大雪",80:"陣雨",81:"陣雨",82:"強陣雨",95:"雷雨",96:"雷雨冰雹",99:"雷雨冰雹"};
@@ -93,7 +93,7 @@ async function load(){
   try{
     const d=await (await fetch("data.json?t="+Date.now())).json();
     document.getElementById("updated").textContent="資料更新時間："+d.updated_at.replace("T"," ").slice(0,16)+"（台北時間）";
-    document.getElementById("app").innerHTML=card(d.jianshi)+'<div class="card"><div class="legend" id="wx-jianshi" style="margin:0">尖石天氣載入中…</div></div>'+card(d.xinpu)+'<div class="card"><div class="legend" id="wx-xinpu" style="margin:0">新埔天氣載入中…</div></div>';weather(document.getElementById("wx-jianshi"),24.713,121.196,"尖石");weather(document.getElementById("wx-xinpu"),24.829,121.071,"新埔");
+    document.getElementById("app").innerHTML=card(d.jianshi,"wx-jianshi")+card(d.xinpu,"wx-xinpu");weather(document.getElementById("wx-jianshi"),24.713,121.196,"尖石");weather(document.getElementById("wx-xinpu"),24.829,121.071,"新埔");
   }catch(e){document.getElementById("updated").textContent="資料載入失敗，請確認 data.json 存在。";}
 }
 load();setInterval(load,5*60*1000);
