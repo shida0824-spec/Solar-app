@@ -98,10 +98,10 @@ function showTab(t){
   document.getElementById("tab-daily").style.background=t==="daily"?"var(--accent)":"var(--card)";
   if(t==="daily"&&DATA)renderDaily(DATA);
 }
-function dailyTotals(readings){const m={};readings.forEach(r=>{if(r.today_generation_kwh!=null)m[r.timestamp_taipei.slice(0,10)]=r.today_generation_kwh});return m;}
+function dailyTotals(readings,hist){const m=Object.assign({},hist||{});readings.forEach(r=>{if(r.today_generation_kwh!=null)m[r.timestamp_taipei.slice(0,10)]=r.today_generation_kwh});return m;}
 function renderDaily(d){
-  const j=dailyTotals(d.jianshi.readings),x=dailyTotals(d.xinpu.readings);
-  const days=[...new Set([...Object.keys(j),...Object.keys(x)])].sort().slice(-14);
+  const j=dailyTotals(d.jianshi.readings,(d.daily_history||{}).jianshi),x=dailyTotals(d.xinpu.readings,(d.daily_history||{}).xinpu);
+  const allDays=[...new Set([...Object.keys(j),...Object.keys(x)])].sort();const month=allDays.length?allDays[allDays.length-1].slice(0,7):'';const days=allDays.filter(day=>day.slice(0,7)===month);
   function bars(m,color,title){
     const mx=Math.max(1,...days.map(day=>m[day]||0))*1.15,W=640,H=200,L=36,R=10,T=16,B=24,pw=W-L-R,ph=H-T-B,bw=pw/Math.max(days.length,1)*0.55;
     let svg='<div class="legend">'+title+'</div><svg viewBox="0 0 '+W+' '+H+'">';
