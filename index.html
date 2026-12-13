@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>太陽能監控</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#e8a13a">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1c1e21;--muted:#6b7280;--border:#e5e7eb;--accent:#e8a13a}
+@media(prefers-color-scheme:dark){:root{--bg:#111418;--card:#1b1f24;--text:#e8eaed;--muted:#9aa0a6;--border:#2c3138}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--text);padding:16px;max-width:860px;margin-inline:auto}
+h1{font-size:20px;margin:4px 0 2px}.sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h2{font-size:16px;margin:0 0 2px}.cap{color:var(--muted);font-size:12px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.stat{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px}
+.stat .l{font-size:11px;color:var(--muted)}.stat .v{font-size:20px;font-weight:700}.stat .u{font-size:11px;font-weight:400;color:var(--muted)}
+.bar{height:8px;background:var(--border);border-radius:4px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:#3aa655}
+svg{width:100%;height:auto;display:block;margin-top:10px}
+.legend{font-size:12px;color:var(--muted);margin-top:10px}
+button{background:var(--accent);border:0;border-radius:10px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>太陽能監控</h1>
+<div class="sub" id="updated">載入中…</div>
+<div id="app"></div>
+<button onclick="load()">重新整理</button>
+<script>
+function fmt(v,d){return v==null?"—":Number(v).toFixed(d==null?2:d)}
+function chart(readings){
+  const day=readings.filter(r=>r.timestamp_taipei.slice(0,10)===readings[readings.length-1].timestamp_taipei.slice(0,10));
+  if(day.length<2)return"";
+  const W=640,H=180,L=36,R=10,T=10,B=22,pw=W-L-R,ph=H-T-B;
+  const max=Math.max(1,...day.map(r=>Math.max(r.pv_power_kw||0,r.load_power_kw||0)))*1.15;
+  const X=t=>L+(+t.slice(11,13)+ +t.slice(14,16)/60)/24*pw, Y=v=>T+ph-v/max*ph;
+  const line=k=>day.map(r=>X(r.timestamp_taipei).toFixed(1)+","+Y(r[k]||0).toFixed(1)).join(" ");
+  let s='<svg viewBox="0 0 '+W+' '+H+'">';
+  [0,max/2,max].forEach(v=>{s+='<line x1="'+L+'" y1="'+Y(v)+'" x2="'+(W-R)+'" y2="'+Y(v)+'" stroke="var(--border)"/><text x="'+(L-4)+'" y="'+(Y(v)+4)+'" font-size="10" fill="var(--muted)" text-anchor="end">'+v.toFixed(1)+'</text>'});
+  [0,6,12,18,24].forEach(h=>{s+='<text x="'+(L+h/24*pw)+'" y="'+(H-6)+'" font-size="10" fill="var(--muted)" text-anchor="middle">'+h+':00</text>'});
+  s+='<polyline points="'+line("pv_power_kw")+'" fill="none" stroke="#e8a13a" stroke-width="2.2"/>';
+  s+='<polyline points="'+line("load_power_kw")+'" fill="none" stroke="#4a90d9" stroke-width="2.2"/></svg>';
+  return '<div class="legend"><span style="color:#e8a13a">━</span> PV 出力 kW　<span style="color:#4a90d9">━</span> 負載 kW（'+day[0].timestamp_taipei.slice(0,10)+'）</div>'+s;
+}
+function card(sys){
+  const r=sys.readings[sys.readings.length-1]||{};
+  const soc=r.battery_soc_pct;
+  return '<div class="card"><h2>'+sys.name+'</h2><div class="cap">裝機 '+sys.capacity_kwp+' kWp・最新讀數 '+(r.timestamp_taipei||"").replace("T"," ").slice(0,16)+'</div>'
+  +'<div class="grid">'
+  +'<div class="stat"><div class="l">今日發電</div><div class="v">'+fmt(r.today_generation_kwh,3)+'<span class="u"> kWh</span></div></div>'
+  +'<div class="stat"><div class="l">目前出力</div><div class="v">'+fmt(r.pv_power_kw,3)+'<span class="u"> kW</span></div></div>'
+  +'<div class="stat"><div class="l">目前負載</div><div class="v">'+fmt(r.load_power_kw,3)+'<span class="u"> kW</span></div></div>'
+  +(r.today_consumption_kwh!=null?'<div class="stat"><div class="l">今日用電</div><div class="v">'+fmt(r.today_consumption_kwh,1)+'<span class="u"> kWh</span></div></div>':"")
+  +'<div class="stat"><div class="l">電池電壓</div><div class="v">'+fmt(r.battery_voltage_v,1)+'<span class="u"> V</span></div></div>'
+  +'<div class="stat"><div class="l">電池 SOC</div><div class="v">'+(soc==null?"—":soc)+'<span class="u"> %</span></div>'+(soc!=null?'<div class="bar"><i style="width:'+soc+'%"></i></div>':"")+'</div>'
+  +(r.month_generation_kwh!=null?'<div class="stat"><div class="l">本月發電</div><div class="v">'+fmt(r.month_generation_kwh,1)+'<span class="u"> kWh</span></div></div>':"")
+  +(r.grid_import_kwh!=null?'<div class="stat"><div class="l">今日市電購電</div><div class="v">'+fmt(r.grid_import_kwh,1)+'<span class="u"> kWh</span></div></div>':"")
+  +'</div>'+chart(sys.readings)+'</div>';
+}
+async function load(){
+  try{
+    const d=await (await fetch("data.json?t="+Date.now())).json();
+    document.getElementById("updated").textContent="資料更新時間："+d.updated_at.replace("T"," ").slice(0,16)+"（台北時間）";
+    document.getElementById("app").innerHTML=card(d.jianshi)+card(d.xinpu);
+  }catch(e){document.getElementById("updated").textContent="資料載入失敗，請確認 data.json 存在。";}
+}
+load();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>
