@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13T17:37:31+08:00",
+ "updated_at": "2026-12-13T17:42:23+08:00",
  "daily_history": {
   "xinpu": {
    "2026-12-01": 6.354,
@@ -832,6 +832,18 @@
     "today_generation_kwh": 12.9,
     "load_power_kw": 0.826,
     "today_consumption_kwh": 7.7,
+    "battery_voltage_v": 52.4,
+    "battery_soc_pct": 47,
+    "grid_import_kwh": 1.9,
+    "device_status": "online",
+    "alarms": "none"
+   },
+   {
+    "timestamp_taipei": "2026-12-13T17:39:06+08:00",
+    "pv_power_kw": 0.0,
+    "today_generation_kwh": 12.9,
+    "load_power_kw": 0.785,
+    "today_consumption_kwh": 7.8,
     "battery_voltage_v": 52.4,
     "battery_soc_pct": 47,
     "grid_import_kwh": 1.9,
