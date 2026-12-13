@@ -71,7 +71,8 @@ jobs:
                   WebSettings s = web.getSettings();
                   s.setJavaScriptEnabled(true);
                   s.setDomStorageEnabled(true);
-                  s.setCacheMode(WebSettings.LOAD_DEFAULT);
+                  s.setCacheMode(WebSettings.LOAD_NO_CACHE);
+                  web.clearCache(true);
                   web.setWebViewClient(new WebViewClient());
                   setContentView(web);
                   web.loadUrl("https://shida0824-spec.github.io/Solar-app/");
