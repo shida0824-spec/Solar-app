@@ -29,19 +29,40 @@ button{background:var(--accent);border:0;border-radius:10px;padding:10px 18px;fo
 <button onclick="load()">重新整理</button>
 <script>
 function fmt(v,d){return v==null?"—":Number(v).toFixed(d==null?2:d)}
-function chart(readings){
-  const day=readings.filter(r=>r.timestamp_taipei.slice(0,10)===readings[readings.length-1].timestamp_taipei.slice(0,10));
+function lineChart(day,series,ymax,label){
   if(day.length<2)return"";
   const W=640,H=180,L=36,R=10,T=10,B=22,pw=W-L-R,ph=H-T-B;
+  const X=i=>L+i/(day.length-1)*pw;
+  let s='<div class="legend">'+label+'</div><svg viewBox="0 0 '+W+' '+H+'">';
+  [0,0.5,1].forEach(f=>{const v=ymax*f,y=T+ph-f*ph;s+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="var(--border)"/><text x="'+(L-4)+'" y="'+(y+4)+'" font-size="10" fill="var(--muted)" text-anchor="end">'+v.toFixed(1)+'</text>'});
+  [0,Math.floor(day.length/2),day.length-1].forEach(i=>{s+='<text x="'+X(i)+'" y="'+(H-6)+'" font-size="10" fill="var(--muted)" text-anchor="middle">'+day[i].timestamp_taipei.slice(5,16).replace("T"," ")+'</text>'});
+  series.forEach(sr=>{
+    const pts=day.map((r,i)=>{const v=Math.max(sr.min,Math.min(sr.max,r[sr.k]==null?sr.min:r[sr.k]));return X(i).toFixed(1)+","+(T+ph-(v-sr.min)/(sr.max-sr.min)*ph).toFixed(1)}).join(" ");
+    s+='<polyline points="'+pts+'" fill="none" stroke="'+sr.c+'" stroke-width="2.2"/>';
+  });
+  return s+'</svg>';
+}
+function chart(readings){
+  const day=readings.slice(-24);
+  if(day.length<2)return '<div class="legend">圖表：累積讀數後自動顯示（目前 '+day.length+' 筆）</div>';
   const max=Math.max(1,...day.map(r=>Math.max(r.pv_power_kw||0,r.load_power_kw||0)))*1.15;
-  const X=t=>L+(+t.slice(11,13)+ +t.slice(14,16)/60)/24*pw, Y=v=>T+ph-v/max*ph;
-  const line=k=>day.map(r=>X(r.timestamp_taipei).toFixed(1)+","+Y(r[k]||0).toFixed(1)).join(" ");
-  let s='<svg viewBox="0 0 '+W+' '+H+'">';
-  [0,max/2,max].forEach(v=>{s+='<line x1="'+L+'" y1="'+Y(v)+'" x2="'+(W-R)+'" y2="'+Y(v)+'" stroke="var(--border)"/><text x="'+(L-4)+'" y="'+(Y(v)+4)+'" font-size="10" fill="var(--muted)" text-anchor="end">'+v.toFixed(1)+'</text>'});
-  [0,6,12,18,24].forEach(h=>{s+='<text x="'+(L+h/24*pw)+'" y="'+(H-6)+'" font-size="10" fill="var(--muted)" text-anchor="middle">'+h+':00</text>'});
-  s+='<polyline points="'+line("pv_power_kw")+'" fill="none" stroke="#e8a13a" stroke-width="2.2"/>';
-  s+='<polyline points="'+line("load_power_kw")+'" fill="none" stroke="#4a90d9" stroke-width="2.2"/></svg>';
-  return '<div class="legend"><span style="color:#e8a13a">━</span> PV 出力 kW　<span style="color:#4a90d9">━</span> 負載 kW（'+day[0].timestamp_taipei.slice(0,10)+'）</div>'+s;
+  let out=lineChart(day,[{k:"pv_power_kw",c:"#e8a13a",min:0,max:max},{k:"load_power_kw",c:"#4a90d9",min:0,max:max}],max,
+    '<span style="color:#e8a13a">━</span> PV 出力 kW　<span style="color:#4a90d9">━</span> 負載 kW');
+  out+=lineChart(day,[{k:"battery_soc_pct",c:"#3aa655",min:0,max:100},{k:"battery_voltage_v",c:"#9b59b6",min:48,max:56}],100,
+    '<span style="color:#3aa655">━</span> 電池 SOC %　<span style="color:#9b59b6">━</span> 電池電壓 V（48–56）');
+  // daily generation bars: last reading per date
+  const byDay={};readings.forEach(r=>{byDay[r.timestamp_taipei.slice(0,10)]=r.today_generation_kwh});
+  const days=Object.keys(byDay).sort().slice(-7);
+  if(days.length>1){
+    const W=640,H=150,L=36,R=10,T=14,B=22,pw=W-L-R,ph=H-T-B,mx=Math.max(1,...days.map(d=>byDay[d]||0))*1.15,bw=pw/days.length*0.6;
+    let s='<div class="legend">每日發電量 kWh</div><svg viewBox="0 0 '+W+' '+H+'">';
+    days.forEach((d,i)=>{const v=byDay[d]||0,h=v/mx*ph,x=L+i*pw/days.length+(pw/days.length-bw)/2;
+      s+='<rect x="'+x+'" y="'+(T+ph-h)+'" width="'+bw+'" height="'+h+'" rx="3" fill="#e8a13a"/>';
+      s+='<text x="'+(x+bw/2)+'" y="'+(T+ph-h-3)+'" font-size="10" fill="var(--muted)" text-anchor="middle">'+v.toFixed(1)+'</text>';
+      s+='<text x="'+(x+bw/2)+'" y="'+(H-6)+'" font-size="10" fill="var(--muted)" text-anchor="middle">'+d.slice(5)+'</text>';});
+    out+=s+'</svg>';
+  }
+  return out;
 }
 function card(sys){
   const r=sys.readings[sys.readings.length-1]||{};
