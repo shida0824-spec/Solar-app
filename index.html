@@ -87,7 +87,7 @@ async function load(){
     document.getElementById("app").innerHTML=card(d.jianshi)+card(d.xinpu);
   }catch(e){document.getElementById("updated").textContent="資料載入失敗，請確認 data.json 存在。";}
 }
-load();
+load();setInterval(load,5*60*1000);
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 </script>
 </body>
