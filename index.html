@@ -120,11 +120,32 @@ function renderDaily(d){
     +bars(x,"#4a90d9",'新埔「太陽能1」每日發電量 kWh')
     +table+'</div>';
 }
+async function loadBatteries(){
+  const el=document.getElementById("batteries"); if(!el)return;
+  try{
+    const d=await (await fetch("batteries.json?t="+Date.now())).json();
+    const bats=d.batteries||[];
+    if(!bats.length){el.innerHTML='<div class="card"><h2>新埔三顆電池（達力 BMS）</h2><div class="cap">尚未收到閘道 App 讀數</div></div>';return;}
+    let h='<div class="card"><h2>新埔三顆電池（達力 BMS）</h2><div class="cap">平板閘道每 30 分鐘更新・最後上傳 '+((d.updated_at||"").replace("T"," ").slice(0,16))+'</div><div class="grid">';
+    bats.forEach(b=>{
+      const ageMin=b.updated_at?(Date.now()-new Date(b.updated_at).getTime())/60000:9999;
+      const offline=ageMin>60||b.voltage==null;
+      const low=b.soc!=null&&b.soc<20;
+      h+='<div class="stat" style="'+(offline?'opacity:.55':'')+(low?';border-color:#d9534f':'')+'">'
+        +'<div class="l">電池 '+b.id+'・'+(b.name||"")+'（…'+(b.mac_suffix||"")+'）'+(offline?'・離線':'')+'</div>'
+        +'<div class="v" style="'+(low?'color:#d9534f':'')+'">'+(b.voltage==null?"—":Number(b.voltage).toFixed(1))+'<span class="u"> V</span></div>'
+        +'<div class="l">壓差 '+(b.diff_mv==null?"—":b.diff_mv)+' mV・SOC '+(b.soc==null?"—":Number(b.soc).toFixed(0))+'%'+(b.current!=null?'・'+Number(b.current).toFixed(1)+' A':'')+'</div>'
+        +(b.soc!=null?'<div class="bar"><i style="width:'+Math.max(0,Math.min(100,b.soc))+'%;background:'+(low?'#d9534f':'#3aa655')+'"></i></div>':"")
+        +'<div class="l">'+(b.updated_at?b.updated_at.replace("T"," ").slice(5,16):(b.error||"無讀數"))+'</div></div>';
+    });
+    el.innerHTML=h+'</div></div>';
+  }catch(e){el.innerHTML='<div class="card"><h2>新埔三顆電池（達力 BMS）</h2><div class="cap">尚未收到閘道 App 讀數</div></div>';}
+}
 async function load(){
   try{
     const d=await (await fetch("data.json?t="+Date.now())).json();DATA=d;
     document.getElementById("updated").textContent="資料更新時間："+d.updated_at.replace("T"," ").slice(0,16)+"（台北時間）";
-    document.getElementById("app").innerHTML=card(d.jianshi,"wx-jianshi")+card(d.xinpu,"wx-xinpu");weather(document.getElementById("wx-jianshi"),24.713,121.196,"尖石");weather(document.getElementById("wx-xinpu"),24.829,121.071,"新埔");if(document.getElementById("daily").style.display!=="none")renderDaily(d);
+    document.getElementById("app").innerHTML=card(d.jianshi,"wx-jianshi")+card(d.xinpu,"wx-xinpu")+'<div id="batteries"></div>';loadBatteries();weather(document.getElementById("wx-jianshi"),24.713,121.196,"尖石");weather(document.getElementById("wx-xinpu"),24.829,121.071,"新埔");if(document.getElementById("daily").style.display!=="none")renderDaily(d);
   }catch(e){document.getElementById("updated").textContent="資料載入失敗，請確認 data.json 存在。";}
 }
 load();setInterval(load,5*60*1000);
