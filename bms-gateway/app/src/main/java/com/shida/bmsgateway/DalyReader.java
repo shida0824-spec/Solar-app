@@ -54,7 +54,8 @@ public class DalyReader {
                     for(ParcelUuid u: r.getScanRecord().getServiceUuids())
                         if(u.getUuid().equals(SVC)) svc=true;
                 String up=name==null?"":name.toUpperCase(Locale.US);
-                boolean named=up.contains("DL-")||up.contains("DALY")||up.contains("SMART")||up.contains("BMS");
+                boolean named=up.contains("DL-")||up.contains("DALY")||up.contains("SMART")||up.contains("BMS")
+                    || "2batt".equals(name) || "太陽能冷氣1F".equals(name) || "3".equals(name);
                 if(svc||named){
                     if(!found.containsKey(d.getAddress()))
                         log("掃到: "+(name==null?"(無名稱)":name)+" "+d.getAddress()+" RSSI "+r.getRssi()+(svc?" [FFF0]":""));
@@ -68,7 +69,15 @@ public class DalyReader {
         Thread.sleep(12000);
         ad.getBluetoothLeScanner().stopScan(cb);
         log("掃描完成，共 "+found.size()+" 顆疑似達力 BMS");
-        return new ArrayList<>(found.values());
+        // Prefer the three known batteries, in this display order, by exact name.
+        String[] prefer={"2batt","太陽能冷氣1F","3"};
+        List<BluetoothDevice> out=new ArrayList<>();
+        for(String pn: prefer) for(BluetoothDevice d: found.values()){
+            String n=null; try{ n=d.getName(); }catch(Exception e){}
+            if(pn.equals(n) && !out.contains(d)) out.add(d);
+        }
+        for(BluetoothDevice d: found.values()) if(!out.contains(d)) out.add(d);
+        return out;
     }
 
     static byte[] modbusRead(int id,int reg,int count){
