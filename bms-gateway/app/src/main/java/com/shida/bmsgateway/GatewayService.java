@@ -52,8 +52,8 @@ public class GatewayService extends Service {
             for(int i=0;i<Math.min(3,devs.size());i++){
                 DalyReader.Reading r=reader.read(devs.get(i));
                 readings.add(r);
-                if(r.ok) log("電池"+(i+1)+" "+r.name+" ["+r.protocol+"] "+r.voltage+"V 壓差"+r.diffMv+"mV SOC"+r.soc+"% 電流"+r.current+"A");
-                else log("電池"+(i+1)+" "+r.name+" 失敗: "+r.error);
+                if(r.ok) log(r.name+" ["+r.protocol+"] "+r.voltage+"V 壓差"+r.diffMv+"mV SOC"+r.soc+"% 電流"+r.current+"A");
+                else log(r.name+" 失敗: "+r.error);
                 Thread.sleep(1000);
             }
             String commit=Uploader.upload(this,readings,new Uploader.Logger(){
