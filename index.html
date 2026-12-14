@@ -132,7 +132,7 @@ async function loadBatteries(){
       const offline=ageMin>60||b.voltage==null;
       const low=b.soc!=null&&b.soc<20;
       h+='<div class="stat" style="'+(offline?'opacity:.55':'')+(low?';border-color:#d9534f':'')+'">'
-        +'<div class="l">電池 '+b.id+'・'+(b.name||"")+'（…'+(b.mac_suffix||"")+'）'+(offline?'・離線':'')+'</div>'
+        +'<div class="l">'+(b.name||('電池 '+b.id))+'（…'+(b.mac_suffix||"")+'）'+(offline?'・離線':'')+'</div>'
         +'<div class="v" style="'+(low?'color:#d9534f':'')+'">'+(b.voltage==null?"—":Number(b.voltage).toFixed(1))+'<span class="u"> V</span></div>'
         +'<div class="l">壓差 '+(b.diff_mv==null?"—":b.diff_mv)+' mV・SOC '+(b.soc==null?"—":Number(b.soc).toFixed(0))+'%'+(b.current!=null?'・'+Number(b.current).toFixed(1)+' A':'')+'</div>'
         +(b.soc!=null?'<div class="bar"><i style="width:'+Math.max(0,Math.min(100,b.soc))+'%;background:'+(low?'#d9534f':'#3aa655')+'"></i></div>':"")
