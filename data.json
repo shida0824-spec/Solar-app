@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T11:04:48+08:00",
+ "updated_at": "2026-12-15T11:09:45+08:00",
  "daily_history": {
   "xinpu": {
    "2026-12-01": 6.354,
@@ -38,18 +38,6 @@
   "name": "尖石「月伴灣」",
   "capacity_kwp": 3.7,
   "readings": [
-   {
-    "timestamp_taipei": "2026-12-14T17:22:52+08:00",
-    "pv_power_kw": 0.0,
-    "today_generation_kwh": 4.5,
-    "load_power_kw": 0.771,
-    "today_consumption_kwh": 7.5,
-    "battery_voltage_v": 50.9,
-    "battery_soc_pct": 32,
-    "grid_import_kwh": 0.0,
-    "device_status": "online",
-    "alarms": "none"
-   },
    {
     "timestamp_taipei": "2026-12-14T17:40:23+08:00",
     "pv_power_kw": 0.0,
@@ -901,6 +889,18 @@
     "grid_import_kwh": 1.6,
     "device_status": "online",
     "alarms": "none"
+   },
+   {
+    "timestamp_taipei": "2026-12-15T11:08:12+08:00",
+    "pv_power_kw": 2.49,
+    "today_generation_kwh": 6.1,
+    "load_power_kw": 0.56,
+    "today_consumption_kwh": 3.7,
+    "battery_voltage_v": 51.95,
+    "battery_soc_pct": 62,
+    "grid_import_kwh": 1.6,
+    "device_status": "online",
+    "alarms": "none"
    }
   ]
  },
@@ -908,19 +908,6 @@
   "name": "新埔「太陽能1」",
   "capacity_kwp": 13.2,
   "readings": [
-   {
-    "timestamp_taipei": "2026-12-14T17:34:57+08:00",
-    "pv_power_kw": 0,
-    "today_generation_kwh": 3.55,
-    "month_generation_kwh": 83.524,
-    "total_generation_kwh": 141.545,
-    "load_power_kw": 0.034,
-    "battery_voltage_v": 52.1,
-    "battery_soc_pct": 59,
-    "today_consumption_kwh": null,
-    "consumption_estimated": null,
-    "device_status": "Normal"
-   },
    {
     "timestamp_taipei": "2026-12-14T17:49:24+08:00",
     "pv_power_kw": 0,
@@ -1840,7 +1827,20 @@
     "load_power_kw": 1.8,
     "battery_voltage_v": 53.6,
     "battery_soc_pct": 100,
-    "today_consumption_kwh": 0.63,
+    "today_consumption_kwh": null,
+    "consumption_estimated": null,
+    "device_status": "Normal"
+   },
+   {
+    "timestamp_taipei": "2026-12-15T11:08:31+08:00",
+    "pv_power_kw": 1.709,
+    "today_generation_kwh": 1.386,
+    "month_generation_kwh": 85.539,
+    "total_generation_kwh": 143.559,
+    "load_power_kw": 0.018,
+    "battery_voltage_v": 54.0,
+    "battery_soc_pct": 78,
+    "today_consumption_kwh": 0.7,
     "consumption_estimated": true,
     "device_status": "Normal"
    }
