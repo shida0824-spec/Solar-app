@@ -26,7 +26,7 @@ button{background:var(--accent);border:0;border-radius:10px;padding:10px 18px;fo
 <body>
 <h1>太陽能監控</h1>
 <div class="sub" id="updated">載入中…</div>
-<div style="display:flex;gap:8px;margin-bottom:14px"><button id="tab-main" onclick="showTab('main')">總覽</button><button id="tab-daily" onclick="showTab('daily')" style="background:var(--card);color:var(--text);border:1px solid var(--border)">每日發電量</button></div><div id="app"></div><div id="daily" style="display:none"></div>
+<div style="display:flex;gap:8px;margin-bottom:14px"><button id="tab-main" onclick="showTab('main')">總覽</button><button id="tab-daily" onclick="showTab('daily')" style="background:var(--card);color:var(--text);border:1px solid var(--border)">每日發電量</button><button id="tab-taipower" onclick="showTab('taipower')" style="background:var(--card);color:var(--text);border:1px solid var(--border)">台電電費</button></div><div id="app"></div><div id="daily" style="display:none"></div><div id="taipower" style="display:none"></div>
 <button onclick="load()">重新整理</button>
 <script>
 function fmt(v,d){return v==null?"—":Number(v).toFixed(d==null?2:d)}
@@ -94,9 +94,27 @@ let DATA=null;
 function showTab(t){
   document.getElementById("app").style.display=t==="main"?"":"none";
   document.getElementById("daily").style.display=t==="daily"?"":"none";
+  document.getElementById("taipower").style.display=t==="taipower"?"":"none";
   document.getElementById("tab-main").style.background=t==="main"?"var(--accent)":"var(--card)";
   document.getElementById("tab-daily").style.background=t==="daily"?"var(--accent)":"var(--card)";
+  document.getElementById("tab-taipower").style.background=t==="taipower"?"var(--accent)":"var(--card)";
   if(t==="daily"&&DATA)renderDaily(DATA);
+  if(t==="taipower")renderTaipower();
+}
+function renderTaipower(){
+  const xinpu=[["1月",546,1119,434,866],["3月",504,1024,445,891],["5月",566,1164,430,857],["7月",670,1482,323,612],["9月",852,2228,317,588],["11月",692,1534,123,74]];
+  const jianshi=[["2月",854,1984],["4月",845,1955],["6月",969,2359],["8月",875,2315],["10月",781,1938],["12月",787,1771]];
+  let h='<div class="card"><h2>台電電費匯整（115年近6期）</h2><div class="cap">新埔・查詢日 2026-12-15・每2個月5日更新，下次 116年1月5日</div>';
+  h+='<table style="width:100%;border-collapse:collapse;font-size:15px"><tr style="color:var(--muted);font-size:12px"><td style="padding:6px 4px">月份</td><td>黃寶玉1樓</td><td>陳若翰2樓</td><td>合計</td></tr>';
+  xinpu.forEach(r=>{h+='<tr style="border-top:1px solid var(--border)"><td style="padding:8px 4px;font-weight:700">'+r[0]+'</td><td><span style="color:#e76f51;font-weight:700">'+r[1]+'度</span><br><span style="color:var(--muted);font-size:13px">$'+r[2].toLocaleString()+'</span></td><td><span style="color:#457b9d;font-weight:700">'+r[3]+'度</span><br><span style="color:var(--muted);font-size:13px">$'+r[4].toLocaleString()+'</span></td><td><b>'+(r[1]+r[3])+'度</b><br><span style="color:var(--muted);font-size:13px">$'+(r[2]+r[4]).toLocaleString()+'</span></td></tr>';});
+  h+='<tr style="border-top:2px solid var(--border);font-weight:700"><td style="padding:8px 4px">6期合計</td><td colspan="2">5,902度</td><td>NT$12,439</td></tr></table>';
+  h+='<div class="cap" style="margin-top:8px">11月期計費9/7-11/5，期限12/2，皆已繳</div></div>';
+  h+='<div class="card"><h2>台電電費匯整（115年近6期）</h2><div class="cap">尖石・戴陳瑞春</div>';
+  h+='<table style="width:100%;border-collapse:collapse;font-size:15px"><tr style="color:var(--muted);font-size:12px"><td style="padding:6px 4px">月份</td><td>度數</td><td>金額</td></tr>';
+  jianshi.forEach(r=>{h+='<tr style="border-top:1px solid var(--border)"><td style="padding:8px 4px;font-weight:700">'+r[0]+'</td><td><span style="color:#2a9d8f;font-weight:700">'+r[1]+'度</span></td><td>$'+r[2].toLocaleString()+'</td></tr>';});
+  h+='<tr style="border-top:2px solid var(--border);font-weight:700"><td style="padding:8px 4px">6期合計</td><td>5,111度</td><td>NT$12,322</td></tr></table>';
+  h+='<div class="cap" style="margin-top:8px">12月期計費10/7-12/6，期限116年1/5，未繳</div></div>';
+  document.getElementById("taipower").innerHTML=h;
 }
 function dailyTotals(readings,hist){const m=Object.assign({},hist||{});readings.forEach(r=>{if(r.today_generation_kwh!=null)m[r.timestamp_taipei.slice(0,10)]=r.today_generation_kwh});return m;}
 function renderDaily(d){
