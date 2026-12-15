@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T02:49:57+08:00",
+ "updated_at": "2026-12-16T02:57:24+08:00",
  "daily_history": {
   "xinpu": {
    "2026-12-01": 6.354,
@@ -40,18 +40,6 @@
   "name": "尖石「月伴灣」",
   "capacity_kwp": 3.7,
   "readings": [
-   {
-    "timestamp_taipei": "2026-12-15T09:08:11+08:00",
-    "pv_power_kw": 1.99,
-    "today_generation_kwh": 1.7,
-    "load_power_kw": 0.319,
-    "today_consumption_kwh": 3.0,
-    "battery_voltage_v": 52.8,
-    "battery_soc_pct": 51,
-    "grid_import_kwh": 1.6,
-    "device_status": "online",
-    "alarms": "none"
-   },
    {
     "timestamp_taipei": "2026-12-15T09:23:22+08:00",
     "pv_power_kw": 2.03,
@@ -900,6 +888,18 @@
     "today_consumption_kwh": 0.8,
     "battery_voltage_v": 50.9,
     "battery_soc_pct": 32,
+    "grid_import_kwh": 0.0,
+    "device_status": "online",
+    "alarms": "none"
+   },
+   {
+    "timestamp_taipei": "2026-12-16T02:54:31+08:00",
+    "pv_power_kw": 0.0,
+    "today_generation_kwh": 0.0,
+    "load_power_kw": 0.378,
+    "today_consumption_kwh": 0.9,
+    "battery_voltage_v": 50.9,
+    "battery_soc_pct": 33,
     "grid_import_kwh": 0.0,
     "device_status": "online",
     "alarms": "none"
