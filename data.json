@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T00:12:24+08:00",
+ "updated_at": "2026-12-17T00:20:03+08:00",
  "daily_history": {
   "xinpu": {
    "2026-12-01": 6.354,
@@ -912,19 +912,6 @@
   "name": "新埔「太陽能1」",
   "capacity_kwp": 13.2,
   "readings": [
-   {
-    "timestamp_taipei": "2026-12-16T06:34:14+08:00",
-    "pv_power_kw": 0.002,
-    "today_generation_kwh": 0,
-    "month_generation_kwh": 91.049,
-    "total_generation_kwh": 149.069,
-    "load_power_kw": 0,
-    "battery_voltage_v": 51.1,
-    "battery_soc_pct": 63,
-    "today_consumption_kwh": null,
-    "consumption_estimated": null,
-    "device_status": "Normal"
-   },
    {
     "timestamp_taipei": "2026-12-16T06:49:15+08:00",
     "pv_power_kw": 0.007,
@@ -1846,6 +1833,19 @@
     "battery_soc_pct": 63,
     "today_consumption_kwh": null,
     "consumption_estimated": null,
+    "device_status": "Normal"
+   },
+   {
+    "timestamp_taipei": "2026-12-17T00:20:03+08:00",
+    "pv_power_kw": 0,
+    "today_generation_kwh": 0,
+    "month_generation_kwh": 95.846,
+    "total_generation_kwh": 153.866,
+    "load_power_kw": 0,
+    "battery_voltage_v": 51.1,
+    "battery_soc_pct": 63,
+    "today_consumption_kwh": 0.0,
+    "consumption_estimated": true,
     "device_status": "Normal"
    }
   ]
