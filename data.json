@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T22:35:26+08:00",
+ "updated_at": "2026-12-17T22:42:25+08:00",
  "daily_history": {
   "xinpu": {
    "2026-12-01": 6.354,
@@ -42,18 +42,6 @@
   "name": "尖石「月伴灣」",
   "capacity_kwp": 3.7,
   "readings": [
-   {
-    "timestamp_taipei": "2026-12-17T03:58:50+08:00",
-    "pv_power_kw": 0.0,
-    "today_generation_kwh": 0.0,
-    "load_power_kw": 0.357,
-    "today_consumption_kwh": 1.0,
-    "battery_voltage_v": 51.7,
-    "battery_soc_pct": 41,
-    "grid_import_kwh": null,
-    "device_status": "online",
-    "alarms": "none"
-   },
    {
     "timestamp_taipei": "2026-12-17T04:10:16+08:00",
     "pv_power_kw": 0.0,
@@ -903,6 +891,18 @@
     "battery_voltage_v": null,
     "battery_soc_pct": null,
     "grid_import_kwh": 8.6,
+    "device_status": "online",
+    "alarms": "none (Battery disconnect closed 2026/12/17 18:59:41)"
+   },
+   {
+    "timestamp_taipei": "2026-12-17T22:40:38+08:00",
+    "pv_power_kw": 0.0,
+    "today_generation_kwh": 2.1,
+    "load_power_kw": 0.614,
+    "today_consumption_kwh": 9.8,
+    "battery_voltage_v": null,
+    "battery_soc_pct": null,
+    "grid_import_kwh": 8.8,
     "device_status": "online",
     "alarms": "none (Battery disconnect closed 2026/12/17 18:59:41)"
    }
