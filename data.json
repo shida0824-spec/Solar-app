@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-24T22:04:14+08:00",
+ "updated_at": "2026-12-24T22:20:13+08:00",
  "daily_history": {
   "xinpu": {
    "2026-12-01": 6.354,
@@ -56,19 +56,6 @@
   "name": "尖石「月伴灣」",
   "capacity_kwp": 3.7,
   "readings": [
-   {
-    "timestamp_taipei": "2026-12-24T04:22:00+08:00",
-    "pv_power_kw": 0,
-    "today_generation_kwh": 0,
-    "month_generation_kwh": 180.1,
-    "load_power_kw": 0.255,
-    "today_consumption_kwh": 1.1,
-    "battery_voltage_v": 51.0,
-    "battery_soc_pct": 33,
-    "grid_import_kwh": 0,
-    "device_status": "online",
-    "alarms": "none open (No Alerts, Open No Data Available Page Total 0); station/inverter/logger Online; Closed No Data Available Page Total 0 this check"
-   },
    {
     "timestamp_taipei": "2026-12-24T04:38:00+08:00",
     "pv_power_kw": 0,
@@ -991,6 +978,19 @@
     "grid_import_kwh": 0.9,
     "device_status": "online",
     "alarms": "none open (No Alerts, Alerts(0), inverter Alert Open No Data); station/inverter/logger Online"
+   },
+   {
+    "timestamp_taipei": "2026-12-24T22:02:36+08:00",
+    "pv_power_kw": 0.0,
+    "today_generation_kwh": 8.6,
+    "month_generation_kwh": 188.7,
+    "load_power_kw": 1.033,
+    "today_consumption_kwh": 11.3,
+    "battery_voltage_v": 50.9,
+    "battery_soc_pct": 33,
+    "grid_import_kwh": 1.4,
+    "device_status": "online",
+    "alarms": "none open (No Alerts, inverter Alert Open No Data Available); station/inverter/logger Online"
    }
   ]
  },
@@ -998,20 +998,6 @@
   "name": "新埔「太陽能1」",
   "capacity_kwp": 13.2,
   "readings": [
-   {
-    "timestamp_taipei": "2026-12-24T04:35:09+08:00",
-    "pv_power_kw": 0,
-    "today_generation_kwh": 0,
-    "month_generation_kwh": 130.103,
-    "total_generation_kwh": 188.124,
-    "load_power_kw": 0.03,
-    "battery_voltage_v": 51.1,
-    "battery_soc_pct": 63,
-    "today_consumption_kwh": null,
-    "consumption_estimated": null,
-    "device_status": "Normal",
-    "alarms": []
-   },
    {
     "timestamp_taipei": "2026-12-24T04:49:32+08:00",
     "pv_power_kw": 0,
@@ -2001,7 +1987,21 @@
     "load_power_kw": 0,
     "battery_voltage_v": 51.3,
     "battery_soc_pct": 66,
-    "today_consumption_kwh": 4.98,
+    "today_consumption_kwh": null,
+    "consumption_estimated": null,
+    "device_status": "Normal",
+    "alarms": []
+   },
+   {
+    "timestamp_taipei": "2026-12-24T22:20:03+08:00",
+    "pv_power_kw": 0,
+    "today_generation_kwh": 5.844,
+    "month_generation_kwh": 135.953,
+    "total_generation_kwh": 193.968,
+    "load_power_kw": 3.475,
+    "battery_voltage_v": 51.2,
+    "battery_soc_pct": 65,
+    "today_consumption_kwh": 5.45,
     "consumption_estimated": true,
     "device_status": "Normal",
     "alarms": []
