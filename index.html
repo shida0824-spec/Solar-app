@@ -118,8 +118,8 @@ function renderTaipower(){
 }
 function dailyTotals(readings,hist){const m=Object.assign({},hist||{});readings.forEach(r=>{if(r.today_generation_kwh!=null)m[r.timestamp_taipei.slice(0,10)]=r.today_generation_kwh});return m;}
 function renderDaily(d){
-  const j=dailyTotals(d.jianshi.readings,(d.daily_history||{}).jianshi),x=dailyTotals(d.xinpu.readings,(d.daily_history||{}).xinpu);
-  const allDays=[...new Set([...Object.keys(j),...Object.keys(x)])].sort();const month=allDays.length?allDays[allDays.length-1].slice(0,7):'';const days=allDays.filter(day=>day.slice(0,7)===month);
+  const j=dailyTotals(d.jianshi.readings,(d.daily_history||{}).jianshi),x=dailyTotals(d.xinpu.readings,(d.daily_history||{}).xinpu),hk=d.hukou?dailyTotals(d.hukou.readings,(d.daily_history||{}).hukou):{};
+  const allDays=[...new Set([...Object.keys(j),...Object.keys(x),...Object.keys(hk)])].sort();const month=allDays.length?allDays[allDays.length-1].slice(0,7):'';const days=allDays.filter(day=>day.slice(0,7)===month);
   function bars(m,color,title){
     const mx=Math.max(1,...days.map(day=>m[day]||0))*1.15,W=640,H=200,L=36,R=10,T=16,B=24,pw=W-L-R,ph=H-T-B,bw=pw/Math.max(days.length,1)*0.55;
     let svg='<div class="legend">'+title+'</div><svg viewBox="0 0 '+W+' '+H+'">';
@@ -130,12 +130,13 @@ function renderDaily(d){
       svg+='<text x="'+cx+'" y="'+(H-6)+'" font-size="10" fill="var(--muted)" text-anchor="middle">'+day.slice(5)+'</text>';});
     return svg+'</svg>';
   }
-  let table='<table style="width:100%;border-collapse:collapse;font-size:14px"><tr style="color:var(--muted);font-size:12px"><td style="padding:6px 4px">日期</td><td>尖石 kWh</td><td>新埔 kWh</td></tr>';
+  let table='<table style="width:100%;border-collapse:collapse;font-size:14px"><tr style="color:var(--muted);font-size:12px"><td style="padding:6px 4px">日期</td><td>尖石 kWh</td><td>新埔 kWh</td><td>湖口 kWh</td></tr>';
   [...days].reverse().forEach(day=>{table+='<tr style="border-top:1px solid var(--border)"><td style="padding:6px 4px">'+day+'</td><td>'+(j[day]==null?"—":j[day].toFixed(2))+'</td><td>'+(x[day]==null?"—":x[day].toFixed(2))+'</td></tr>';});
   table+='</table>';
   document.getElementById("daily").innerHTML='<div class="card"><h2>每日發電量（分開計算）</h2>'
     +bars(j,"#e8a13a",'尖石「月伴灣」每日發電量 kWh')
     +bars(x,"#4a90d9",'新埔「太陽能1」每日發電量 kWh')
+    +bars(hk,"#3aa655",'湖口「solarPlant」每日發電量 kWh')
     +table+'</div>';
 }
 async function loadBatteries(){
@@ -163,7 +164,7 @@ async function load(){
   try{
     const d=await (await fetch("data.json?t="+Date.now())).json();DATA=d;
     document.getElementById("updated").textContent="資料更新時間："+d.updated_at.replace("T"," ").slice(0,16)+"（台北時間）";
-    document.getElementById("app").innerHTML=card(d.jianshi,"wx-jianshi")+card(d.xinpu,"wx-xinpu")+'<div id="batteries"></div>';loadBatteries();weather(document.getElementById("wx-jianshi"),24.713,121.196,"尖石");weather(document.getElementById("wx-xinpu"),24.829,121.071,"新埔");if(document.getElementById("daily").style.display!=="none")renderDaily(d);
+    document.getElementById("app").innerHTML=card(d.jianshi,"wx-jianshi")+card(d.xinpu,"wx-xinpu")+(d.hukou?card(d.hukou,"wx-hukou"):"")+'<div id="batteries"></div>';loadBatteries();weather(document.getElementById("wx-jianshi"),24.713,121.196,"尖石");weather(document.getElementById("wx-xinpu"),24.829,121.071,"新埔");if(d.hukou)weather(document.getElementById("wx-hukou"),24.903,121.045,"湖口");if(document.getElementById("daily").style.display!=="none")renderDaily(d);
   }catch(e){document.getElementById("updated").textContent="資料載入失敗，請確認 data.json 存在。";}
 }
 load();setInterval(load,5*60*1000);
