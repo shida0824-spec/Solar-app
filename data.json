@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-27T02:32:03+08:00",
+ "updated_at": "2026-12-27T02:34:57+08:00",
  "daily_history": {
   "xinpu": {
    "2026-12-01": 6.354,
@@ -1009,20 +1009,6 @@
   "capacity_kwp": 13.2,
   "readings": [
    {
-    "timestamp_taipei": "2026-12-26T08:26:59+08:00",
-    "pv_power_kw": 0.076,
-    "today_generation_kwh": 0.037,
-    "month_generation_kwh": 138.168,
-    "total_generation_kwh": 196.188,
-    "load_power_kw": 0.014,
-    "battery_voltage_v": 51.5,
-    "battery_soc_pct": 68,
-    "today_consumption_kwh": null,
-    "consumption_estimated": null,
-    "device_status": "Normal",
-    "alarms": []
-   },
-   {
     "timestamp_taipei": "2026-12-26T08:44:08+08:00",
     "pv_power_kw": 0.19,
     "today_generation_kwh": 0.058,
@@ -2011,6 +1997,20 @@
     "load_power_kw": 0.021,
     "battery_voltage_v": 52.5,
     "battery_soc_pct": 82,
+    "today_consumption_kwh": null,
+    "consumption_estimated": null,
+    "device_status": "Normal",
+    "alarms": []
+   },
+   {
+    "timestamp_taipei": "2026-12-27T02:34:56+08:00",
+    "pv_power_kw": 0.0,
+    "today_generation_kwh": 0,
+    "month_generation_kwh": 139.748,
+    "total_generation_kwh": 197.768,
+    "load_power_kw": 0.016,
+    "battery_voltage_v": 52.6,
+    "battery_soc_pct": 82,
     "today_consumption_kwh": 0.05,
     "consumption_estimated": true,
     "device_status": "Normal",
@@ -2443,14 +2443,31 @@
     "load_power_kw": null,
     "battery_voltage_v": null,
     "battery_soc_pct": null,
-    "today_consumption_kwh": 0.0,
-    "consumption_estimated": true,
+    "today_consumption_kwh": null,
+    "consumption_estimated": null,
     "device_status": "Offline",
     "alarms": [
      "Device disconnected 2026-12-26 21:21:42",
      "Device disconnected 2026-12-26 21:20:42",
      "Device disconnected 2026-12-26 18:45:38",
      "Device disconnected 2026-12-26 18:44:38"
+    ]
+   },
+   {
+    "timestamp_taipei": "2026-12-27T02:34:56+08:00",
+    "pv_power_kw": 0.0,
+    "today_generation_kwh": 0,
+    "month_generation_kwh": 1.846,
+    "total_generation_kwh": 1.775,
+    "load_power_kw": null,
+    "battery_voltage_v": null,
+    "battery_soc_pct": null,
+    "today_consumption_kwh": 0.0,
+    "consumption_estimated": true,
+    "device_status": "Offline",
+    "alarms": [
+     "PV Energy Weak Alarm 2026-12-26 16:19:57",
+     "No Battery Alarm 2026-12-26 07:17:13"
     ]
    }
   ]
