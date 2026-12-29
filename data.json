@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-29T20:04:34+08:00",
+ "updated_at": "2026-12-30T06:31:45+08:00",
  "daily_history": {
   "xinpu": {
    "2026-12-01": 6.354,
@@ -29,7 +29,8 @@
    "2026-12-25": 1.611,
    "2026-12-26": 1.547,
    "2026-12-27": 1.682,
-   "2026-12-28": 6.978
+   "2026-12-28": 6.978,
+   "2026-12-29": 1.331
   },
   "jianshi": {
    "2026-12-01": 5.8,
@@ -59,32 +60,21 @@
    "2026-12-25": 1.0,
    "2026-12-26": 1.7,
    "2026-12-27": 3,
-   "2026-12-28": 12
+   "2026-12-28": 12,
+   "2026-12-29": 2.5
   },
   "hukou": {
    "2026-12-25": 1.413,
    "2026-12-26": 0.215,
    "2026-12-27": 2.396,
-   "2026-12-28": 0
+   "2026-12-28": 0,
+   "2026-12-29": 0
   }
  },
  "jianshi": {
   "name": "尖石「月伴灣」",
   "capacity_kwp": 3.7,
   "readings": [
-   {
-    "timestamp_taipei": "2026-12-28T08:47:00+08:00",
-    "pv_power_kw": 1.67,
-    "today_generation_kwh": 1,
-    "month_generation_kwh": 195.4,
-    "load_power_kw": 0.379,
-    "today_consumption_kwh": 3.2,
-    "battery_voltage_v": 53.1,
-    "battery_soc_pct": 54,
-    "grid_import_kwh": 3.4,
-    "device_status": "online",
-    "alarms": "none open (Online、No Alerts，逆變器 Alert Open No Data); station/inverter/logger Online"
-   },
    {
     "timestamp_taipei": "2026-12-28T09:07:32+08:00",
     "pv_power_kw": 1.85,
@@ -1007,6 +997,19 @@
     "grid_import_kwh": 4.4,
     "device_status": "online",
     "alarms": "none open (Online、No Alerts，電站列表 Total(1)/Online(1)/Offline(0)/No Alerts(1)/Alerts(0)，Alerts頁 Open No Data PageTotal 0，逆變器 Alert Open No Data); station/inverter/logger Online"
+   },
+   {
+    "timestamp_taipei": "2026-12-30T06:28:50+08:00",
+    "pv_power_kw": 0,
+    "today_generation_kwh": 0,
+    "month_generation_kwh": 208.9,
+    "load_power_kw": 0.344,
+    "today_consumption_kwh": 2.0,
+    "battery_voltage_v": 52.1,
+    "battery_soc_pct": 44,
+    "grid_import_kwh": 2.2,
+    "device_status": "online",
+    "alarms": "none open (Online、No Alerts，電站列表 Total(1)/Online(1)/Offline(0)/No Alerts(1)/Alerts(0)，告警頁 Open No Data Available PageTotal 0，逆變器 Alert Open No Data Total 0); station/inverter/logger Online"
    }
   ]
  },
