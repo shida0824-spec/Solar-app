@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-30T12:02:04+08:00",
+ "updated_at": "2026-12-30T12:31:29+08:00",
  "daily_history": {
   "xinpu": {
    "2026-12-01": 6.354,
@@ -1018,20 +1018,6 @@
   "capacity_kwp": 13.2,
   "readings": [
    {
-    "timestamp_taipei": "2026-12-28T11:23:00+08:00",
-    "pv_power_kw": 1.675,
-    "today_generation_kwh": 1.097,
-    "month_generation_kwh": 142.539,
-    "total_generation_kwh": 200.559,
-    "load_power_kw": 3.408,
-    "battery_voltage_v": 51.8,
-    "battery_soc_pct": 56,
-    "today_consumption_kwh": null,
-    "consumption_estimated": null,
-    "device_status": "Normal",
-    "alarms": []
-   },
-   {
     "timestamp_taipei": "2026-12-28T11:35:00+08:00",
     "pv_power_kw": 1.774,
     "today_generation_kwh": 1.882,
@@ -2020,7 +2006,21 @@
     "load_power_kw": 0.045,
     "battery_voltage_v": 53.9,
     "battery_soc_pct": 100,
-    "today_consumption_kwh": 0.34,
+    "today_consumption_kwh": null,
+    "consumption_estimated": null,
+    "device_status": "Normal",
+    "alarms": []
+   },
+   {
+    "timestamp_taipei": "2026-12-30T12:27:21+08:00",
+    "pv_power_kw": 0.407,
+    "today_generation_kwh": 0.987,
+    "month_generation_kwh": 151.644,
+    "total_generation_kwh": 209.664,
+    "load_power_kw": 0.047,
+    "battery_voltage_v": 52.2,
+    "battery_soc_pct": 77,
+    "today_consumption_kwh": 0.36,
     "consumption_estimated": true,
     "device_status": "Normal",
     "alarms": []
@@ -2031,20 +2031,6 @@
   "name": "湖口「solarPlant」",
   "capacity_kwp": 13,
   "readings": [
-   {
-    "timestamp_taipei": "2026-12-28T10:52:00+08:00",
-    "pv_power_kw": null,
-    "today_generation_kwh": 0,
-    "month_generation_kwh": 4.598,
-    "total_generation_kwh": 4.598,
-    "load_power_kw": null,
-    "battery_voltage_v": null,
-    "battery_soc_pct": null,
-    "today_consumption_kwh": null,
-    "consumption_estimated": null,
-    "device_status": "Offline",
-    "alarms": []
-   },
    {
     "timestamp_taipei": "2026-12-28T11:06:00+08:00",
     "pv_power_kw": null,
@@ -3027,6 +3013,20 @@
    },
    {
     "timestamp_taipei": "2026-12-30T11:57:20+08:00",
+    "pv_power_kw": null,
+    "today_generation_kwh": 0,
+    "month_generation_kwh": 4.598,
+    "total_generation_kwh": 4.598,
+    "load_power_kw": null,
+    "battery_voltage_v": null,
+    "battery_soc_pct": null,
+    "today_consumption_kwh": null,
+    "consumption_estimated": null,
+    "device_status": "Offline",
+    "alarms": []
+   },
+   {
+    "timestamp_taipei": "2026-12-30T12:27:21+08:00",
     "pv_power_kw": null,
     "today_generation_kwh": 0,
     "month_generation_kwh": 4.598,
