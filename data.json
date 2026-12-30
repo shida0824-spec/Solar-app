@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-31T06:32:41+08:00",
+ "updated_at": "2026-12-31T06:33:24+08:00",
  "daily_history": {
   "xinpu": {
    "2026-12-01": 6.354,
@@ -78,19 +78,6 @@
   "name": "尖石「月伴灣」",
   "capacity_kwp": 3.7,
   "readings": [
-   {
-    "timestamp_taipei": "2026-12-28T16:40:02+08:00",
-    "pv_power_kw": 0,
-    "today_generation_kwh": 12,
-    "month_generation_kwh": 206.4,
-    "load_power_kw": 0.352,
-    "today_consumption_kwh": 6.2,
-    "battery_voltage_v": 52.6,
-    "battery_soc_pct": 49,
-    "grid_import_kwh": 3.4,
-    "device_status": "online",
-    "alarms": "none open (Online、No Alerts，Alerts Open Total 0 No Data，逆變器 Alert Open No Data PageTotal 0，Plants Total(1)/Online(1)/Offline(0)/No Alerts(1)/Alerts(0)); station/inverter/logger Online"
-   },
    {
     "timestamp_taipei": "2026-12-28T16:50:18+08:00",
     "pv_power_kw": 0,
@@ -1013,6 +1000,19 @@
     "grid_import_kwh": 5.9,
     "device_status": "online",
     "alarms": "none open (Online, No Alerts, Plants list Online(1)/No Alerts(1)/Alerts(0), Alerts Open No Data Available); station/inverter/logger Online, Inverter Mains operation"
+   },
+   {
+    "timestamp_taipei": "2026-12-31T06:29:15+08:00",
+    "pv_power_kw": 0.0,
+    "today_generation_kwh": 0,
+    "month_generation_kwh": 212.8,
+    "load_power_kw": 0.222,
+    "today_consumption_kwh": 1.9,
+    "battery_voltage_v": 52.7,
+    "battery_soc_pct": 50,
+    "grid_import_kwh": 3.6,
+    "device_status": "online",
+    "alarms": "none open (Online, No Alerts, plant list Online(1)/No Alerts(1)/Alerts(0), Alerts Open No Data PageTotal 0, inverter Alert Open No Data); station/inverter/logger Online"
    }
   ]
  },
